@@ -19,6 +19,17 @@ init_session_state()
 apply_styles()
 render_sidebar()
 
+
+# ---------------------------------------------------------------------------
+# WIDGET ON_CLICK CALLBACKS
+# ---------------------------------------------------------------------------
+def _delete_team(tid: str) -> None:
+    st.session_state.teams = [t for t in st.session_state.teams if t["team_id"] != tid]
+    if tid in st.session_state.evaluations:
+        del st.session_state.evaluations[tid]
+    st.session_state.rankings = [r for r in st.session_state.rankings if r["team_id"] != tid]
+
+
 st.markdown("# 📂 Team Submissions")
 st.markdown(
     "<p class='pitchrank-muted'>Register hackathon teams, upload presentation materials, "
@@ -197,8 +208,7 @@ with tab_manage:
 
                 with col_actions:
                     st.markdown(f"**Status:** {status_badge}")
-                    if st.button("🗑️ Delete Team", key=f"del_team_{tid}"):
-                        delete_id = tid
+                    st.button("🗑️ Delete Team", key=f"del_team_{tid}", on_click=_delete_team, args=(tid,))
 
                 # Editable transcript
                 st.markdown("#### 🎙️ Presentation Transcript / Judge Notes")
@@ -222,15 +232,6 @@ with tab_manage:
                             break
                     st.success("✅ Transcript updated.")
                     st.rerun()
-
-        # Handle deletion after the loop
-        if delete_id:
-            st.session_state.teams = [t for t in st.session_state.teams if t["team_id"] != delete_id]
-            if delete_id in st.session_state.evaluations:
-                del st.session_state.evaluations[delete_id]
-            st.session_state.rankings = [r for r in st.session_state.rankings if r["team_id"] != delete_id]
-            st.success("✅ Team removed.")
-            st.rerun()
 
         st.divider()
         st.markdown(f"**Total Teams Registered:** {len(teams)} &nbsp;|&nbsp; **Evaluated:** {len(evaluations)}")

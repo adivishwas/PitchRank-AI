@@ -104,10 +104,10 @@ st.divider()
 if not is_evaluated:
     st.markdown(
         f"""
-        <div class='pitchrank-card' style='text-align:center; padding:2rem;'>
+        <div class='pitchrank-card' style='text-align:center; padding:2rem; background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>
             <span style='font-size:2.5rem;'>⏳</span><br/>
-            <strong style='font-size:1.2rem;'>{selected_team['team_name']} has not been evaluated yet.</strong><br/>
-            <span class='pitchrank-muted'>Click <strong>"🤖 Run AI Evaluation"</strong> above to generate an AI-powered report.</span>
+            <strong style='font-size:1.2rem; color:#0F172A !important;'>{selected_team['team_name']} has not been evaluated yet.</strong><br/>
+            <span class='pitchrank-muted' style='color:#64748B;'>Click <strong>"🤖 Run AI Evaluation"</strong> above to generate an AI-powered report.</span>
         </div>
         """,
         unsafe_allow_html=True,
@@ -153,18 +153,18 @@ else:
     with col_sum1:
         st.markdown(
             f"""
-            <div class='pitchrank-card'>
-                <strong>🎯 Problem</strong><br/>
-                <span style='color:#374151;'>{ev.get('problem', '—')}</span>
+            <div class='pitchrank-card' style='background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>
+                <strong style='color:#0F172A !important;'>🎯 Problem</strong><br/>
+                <span style='color:#0F172A;'>{ev.get('problem', '—')}</span>
             </div>
             """,
             unsafe_allow_html=True,
         )
         st.markdown(
             f"""
-            <div class='pitchrank-card'>
-                <strong>💡 Proposed Solution</strong><br/>
-                <span style='color:#374151;'>{ev.get('solution', '—')}</span>
+            <div class='pitchrank-card' style='background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>
+                <strong style='color:#0F172A !important;'>💡 Proposed Solution</strong><br/>
+                <span style='color:#0F172A;'>{ev.get('solution', '—')}</span>
             </div>
             """,
             unsafe_allow_html=True,
@@ -172,9 +172,9 @@ else:
     with col_sum2:
         st.markdown(
             f"""
-            <div class='pitchrank-card'>
-                <strong>📝 Summary</strong><br/>
-                <span style='color:#374151;'>{ev.get('summary', '—')}</span>
+            <div class='pitchrank-card' style='background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>
+                <strong style='color:#0F172A !important;'>📝 Summary</strong><br/>
+                <span style='color:#0F172A;'>{ev.get('summary', '—')}</span>
             </div>
             """,
             unsafe_allow_html=True,
@@ -184,7 +184,7 @@ else:
             for tech in ev.get("tech_stack", [])
         )
         st.markdown(
-            f"<div class='pitchrank-card'><strong>🛠️ Tech Stack</strong><br/>{tech_badges}</div>",
+            f"<div class='pitchrank-card' style='background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'><strong style='color:#0F172A !important;'>🛠️ Tech Stack</strong><br/>{tech_badges}</div>",
             unsafe_allow_html=True,
         )
 
@@ -208,16 +208,16 @@ else:
 
         st.markdown(
             f"""
-            <div class='pitchrank-card'>
+            <div class='pitchrank-card' style='background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>
                 <div style='display:flex; justify-content:space-between; align-items:center;'>
-                    <strong style='font-size:1.05rem;'>{crit_name}</strong>
+                    <strong style='font-size:1.05rem; color:#0F172A !important;'>{crit_name}</strong>
                     <span style='font-size:1.4rem; font-weight:700; color:{score_color};'>
                         {display_score:.1f} / 10 &nbsp;
                         <span style='font-size:0.85rem; color:#6B7280;'>Weight: {crit_weight}%</span>
                     </span>
                 </div>
-                <p style='margin-top:0.5rem; color:#374151;'>{reason}</p>
-                <div class='pitchrank-evidence'>📎 {evidence}</div>
+                <p style='margin-top:0.5rem; color:#0F172A;'>{reason}</p>
+                <div class='pitchrank-evidence' style='background:#EEF2FF; border-left:4px solid #4F46E5; color:#1E293B !important;'>📎 {evidence}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -246,10 +246,10 @@ else:
     if missing:
         st.markdown("### ⚠️ Missing Information / Unverified Gaps")
         st.markdown(
-            "<div class='pitchrank-warning'>"
-            "<strong>⚠️ The following information was NOT found in the team's slides or audio pitch. "
+            "<div class='pitchrank-warning' style='background:#FFFBEB; border:1px solid #F59E0B; border-left:4px solid #D97706; padding:1rem 1.2rem; border-radius:8px; margin:0.8rem 0; color:#78350F !important;'>"
+            "<strong style='color:#92400E !important; font-size:1.05rem;'>⚠️ The following information was NOT found in the team's slides or audio pitch. "
             "PitchRank AI does not invent missing details.</strong><br/>"
-            + "".join(f"<br/>• {m}" for m in missing)
+            + "".join(f"<div style='color:#78350F !important; margin-top:0.35rem;'>• {m}</div>" for m in missing)
             + "</div>",
             unsafe_allow_html=True,
         )

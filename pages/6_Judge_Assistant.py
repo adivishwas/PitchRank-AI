@@ -22,6 +22,25 @@ init_session_state()
 apply_styles()
 render_sidebar()
 
+if "assistant_query_input" not in st.session_state:
+    st.session_state["assistant_query_input"] = ""
+
+
+# ---------------------------------------------------------------------------
+# WIDGET ON_CLICK CALLBACKS
+# ---------------------------------------------------------------------------
+def _clear_query() -> None:
+    st.session_state["assistant_query_input"] = ""
+
+
+def _set_query(query: str) -> None:
+    st.session_state["assistant_query_input"] = query
+
+
+def _clear_chat_history() -> None:
+    st.session_state.chat_history = []
+
+
 st.markdown("# 🎙️ Voice Judge Assistant")
 st.markdown(
     "<p class='pitchrank-muted'>"
@@ -86,8 +105,13 @@ chip_all_cols = chip_cols_row1 + chip_cols_row2
 
 for idx, (cmd, col) in enumerate(zip(quick_commands, chip_all_cols)):
     with col:
-        if st.button(cmd, key=f"chip_{idx}", use_container_width=True):
-            st.session_state["_quick_query"] = cmd
+        st.button(
+            cmd,
+            key=f"chip_{idx}",
+            on_click=_set_query,
+            args=(cmd,),
+            use_container_width=True,
+        )
 
 st.divider()
 
@@ -97,9 +121,9 @@ st.divider()
 st.markdown("### 🎙️ Ask PitchRank AI")
 st.markdown(
     """
-    <div class='pitchrank-card'>
-        <strong>How to use Wispr Flow here:</strong><br/>
-        <span class='pitchrank-muted'>
+    <div class='pitchrank-card' style='background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>
+        <strong style='color:#0F172A !important;'>How to use Wispr Flow here:</strong><br/>
+        <span class='pitchrank-muted' style='color:#64748B;'>
         1. Click inside the text area below.<br/>
         2. Press your Wispr Flow global hotkey to start dictating in <strong>English, Hindi, Marathi, or Hinglish</strong>.<br/>
         3. Review and edit the transcribed text (fix any misheard team names or numbers).<br/>
@@ -110,12 +134,8 @@ st.markdown(
     unsafe_allow_html=True,
 )
 
-# If a quick command was clicked, pre-fill it
-default_query = st.session_state.pop("_quick_query", "")
-
 query_input = st.text_area(
     "🎙️ Speak your question with Wispr Flow (or type & edit below)",
-    value=default_query,
     height=110,
     placeholder=(
         "Examples:\n"
@@ -133,9 +153,7 @@ col_ask, col_clear = st.columns([3, 1])
 with col_ask:
     ask_clicked = st.button("💬 Ask PitchRank AI", type="primary", use_container_width=True)
 with col_clear:
-    if st.button("🗑️ Clear Input", use_container_width=True):
-        st.session_state["assistant_query_input"] = ""
-        st.rerun()
+    st.button("🗑️ Clear Input", on_click=_clear_query, use_container_width=True)
 
 # ---------------------------------------------------------------------------
 # PROCESS QUERY
@@ -193,9 +211,9 @@ st.markdown("### 💬 Conversation History")
 
 if not st.session_state.chat_history:
     st.markdown(
-        "<div class='pitchrank-card' style='text-align:center; padding:1.5rem;'>"
+        "<div class='pitchrank-card' style='text-align:center; padding:1.5rem; background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>"
         "<span style='font-size:2rem;'>💬</span><br/>"
-        "<span class='pitchrank-muted'>No questions asked yet. Use a Quick Command chip above "
+        "<span class='pitchrank-muted' style='color:#64748B;'>No questions asked yet. Use a Quick Command chip above "
         "or dictate your question using Wispr Flow.</span>"
         "</div>",
         unsafe_allow_html=True,
@@ -220,7 +238,13 @@ else:
                 st.info(detailed)
 
             elif ui_action == "missing_info":
-                st.warning(detailed)
+                st.markdown(
+                    f"<div class='pitchrank-warning' style='background:#FFFBEB; border:1px solid #F59E0B; border-left:4px solid #D97706; padding:1rem 1.2rem; border-radius:8px; margin:0.8rem 0; color:#78350F !important;'>"
+                    f"<strong style='color:#92400E !important; font-size:1.05rem;'>⚠️ Missing Information / Unverified Gaps:</strong><br/>"
+                    f"<div style='color:#78350F !important; margin-top:0.35rem;'>{detailed}</div>"
+                    f"</div>",
+                    unsafe_allow_html=True,
+                )
 
             elif ui_action == "rerank":
                 st.markdown(detailed)
@@ -273,6 +297,4 @@ else:
 
     # Clear history button
     st.divider()
-    if st.button("🗑️ Clear Conversation History", use_container_width=True):
-        st.session_state.chat_history = []
-        st.rerun()
+    st.button("🗑️ Clear Conversation History", on_click=_clear_chat_history, use_container_width=True)
