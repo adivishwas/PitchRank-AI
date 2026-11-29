@@ -32,10 +32,10 @@ rankings = st.session_state.rankings
 if not evaluations:
     st.markdown(
         """
-        <div class='pitchrank-card' style='text-align:center; padding:2.5rem;'>
+        <div class='pitchrank-card' style='text-align:center; padding:2.5rem; background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>
             <span style='font-size:3rem;'>🏅</span><br/>
-            <strong style='font-size:1.3rem;'>No teams evaluated yet!</strong><br/>
-            <p class='pitchrank-muted'>
+            <strong style='font-size:1.3rem; color:#0F172A !important;'>No teams evaluated yet!</strong><br/>
+            <p class='pitchrank-muted' style='color:#64748B;'>
             Evaluate teams first to see the leaderboard.<br/>
             Or click <strong>"🚀 Load Demo Hackathon (5 Teams)"</strong> in the sidebar for instant results.
             </p>
@@ -291,9 +291,9 @@ else:
                     for t in ev.get("tech_stack", [])
                 )
                 st.markdown(
-                    f"<div class='pitchrank-card'>"
-                    f"<strong>Domain:</strong> {team['domain']}<br/>"
-                    f"<strong>Tech Stack:</strong><br/>{tech_badges}"
+                    f"<div class='pitchrank-card' style='background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>"
+                    f"<strong style='color:#0F172A !important;'>Domain:</strong> {team['domain']}<br/>"
+                    f"<strong style='color:#0F172A !important;'>Tech Stack:</strong><br/>{tech_badges}"
                     f"</div>",
                     unsafe_allow_html=True,
                 )
@@ -308,7 +308,7 @@ else:
                     st.markdown("**🔍 Missing Info:**")
                     for m in missing[:2]:
                         st.markdown(
-                            f"<div class='pitchrank-warning' style='margin:0.3rem 0;'>⚠️ {m}</div>",
+                            f"<div class='pitchrank-warning' style='margin:0.3rem 0; background:#FFFBEB; border:1px solid #F59E0B; border-left:4px solid #D97706; color:#78350F !important; padding:0.5rem 0.8rem; border-radius:6px;'>⚠️ {m}</div>",
                             unsafe_allow_html=True,
                         )
 

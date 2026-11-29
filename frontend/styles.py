@@ -21,6 +21,27 @@ def apply_styles() -> None:
     st.markdown(
         """
         <style>
+        /* Root light-mode enforcement */
+        [data-testid="stAppViewContainer"] {
+            background-color: #F8FAFC !important;
+            color: #0F172A !important;
+        }
+
+        [data-testid="stHeader"] {
+            background-color: #F8FAFC !important;
+        }
+
+        [data-testid="stSidebar"] {
+            background-color: #FFFFFF !important;
+            color: #0F172A !important;
+            border-right: 1px solid #E5E7EB;
+        }
+
+        [data-testid="stMain"] {
+            background-color: #F8FAFC !important;
+            color: #0F172A !important;
+        }
+
         /* Layout */
         .block-container {
             padding-top: 2rem;
@@ -32,18 +53,27 @@ def apply_styles() -> None:
             border-right: 1px solid #E5E7EB;
         }
 
-        /* Card component */
+        /* Standard card component */
         .pitchrank-card {
-            background: #F8FAFC;
+            background: #FFFFFF !important;
             padding: 1.4rem 1.6rem;
             border-radius: 12px;
-            border: 1px solid #E2E8F0;
+            border: 1px solid #E2E8F0 !important;
             margin-bottom: 1rem;
+            color: #0F172A !important;
+        }
+
+        .pitchrank-card strong, .pitchrank-card b, .pitchrank-card h1, .pitchrank-card h2, .pitchrank-card h3, .pitchrank-card h4 {
+            color: #0F172A !important;
+        }
+
+        .pitchrank-card p, .pitchrank-card span, .pitchrank-card div {
+            color: #0F172A;
         }
 
         /* Muted text */
         .pitchrank-muted {
-            color: #64748B;
+            color: #64748B !important;
             font-size: 0.9rem;
             line-height: 1.5;
         }
@@ -62,26 +92,35 @@ def apply_styles() -> None:
             margin-bottom: 4px;
         }
 
-        /* Evidence block — left accent border */
+        /* Evidence / Citation blocks — left accent border */
         .pitchrank-evidence {
-            border-left: 3px solid #6366F1;
-            padding-left: 0.8rem;
+            background: #EEF2FF !important;
+            border-left: 4px solid #4F46E5 !important;
+            padding: 0.6rem 0.8rem;
             margin: 0.5rem 0;
-            color: #4B5563;
+            color: #1E293B !important;
             font-size: 0.88rem;
             font-style: italic;
-            background: #F5F3FF;
             border-radius: 0 6px 6px 0;
         }
 
         /* Warning / missing info block */
         .pitchrank-warning {
-            background: #FEF9C3;
-            border: 1px solid #FDE047;
-            border-left: 4px solid #EAB308;
+            background: #FFFBEB !important;
+            border: 1px solid #F59E0B !important;
+            border-left: 4px solid #D97706 !important;
             border-radius: 8px;
             padding: 1rem 1.2rem;
             margin: 0.8rem 0;
+            color: #78350F !important;
+        }
+
+        .pitchrank-warning strong, .pitchrank-warning b, .pitchrank-warning h1, .pitchrank-warning h2, .pitchrank-warning h3, .pitchrank-warning h4 {
+            color: #92400E !important;
+        }
+
+        .pitchrank-warning p, .pitchrank-warning span, .pitchrank-warning li, .pitchrank-warning div {
+            color: #78350F !important;
         }
 
         /* Wispr Flow optimised text areas */
@@ -91,9 +130,9 @@ def apply_styles() -> None:
         }
 
         /* Podium cards */
-        .podium-gold   { border-left: 4px solid #F59E0B; background: #FFFBEB; border-radius: 10px; padding: 1rem; }
-        .podium-silver { border-left: 4px solid #94A3B8; background: #F8FAFC; border-radius: 10px; padding: 1rem; }
-        .podium-bronze { border-left: 4px solid #B45309; background: #FEF3C7; border-radius: 10px; padding: 1rem; }
+        .podium-gold   { border-left: 4px solid #F59E0B; background: #FFFBEB; border-radius: 10px; padding: 1rem; color: #0F172A !important; }
+        .podium-silver { border-left: 4px solid #94A3B8; background: #F8FAFC; border-radius: 10px; padding: 1rem; color: #0F172A !important; }
+        .podium-bronze { border-left: 4px solid #B45309; background: #FEF3C7; border-radius: 10px; padding: 1rem; color: #0F172A !important; }
 
         /* Score banner */
         .score-banner {
@@ -171,6 +210,12 @@ def init_session_state() -> None:
 
     if "tts_enabled" not in st.session_state:
         st.session_state.tts_enabled = True
+
+    if "assistant_query_input" not in st.session_state:
+        st.session_state.assistant_query_input = ""
+
+    if "judge_dictation_area" not in st.session_state:
+        st.session_state.judge_dictation_area = ""
 
 
 # ---------------------------------------------------------------------------

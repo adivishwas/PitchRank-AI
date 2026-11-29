@@ -19,6 +19,37 @@ init_session_state()
 apply_styles()
 render_sidebar()
 
+if "judge_dictation_area" not in st.session_state:
+    st.session_state["judge_dictation_area"] = ""
+
+sample_dictation = (
+    "We are conducting a college innovation hackathon focused on AI, IoT, and social impact solutions for India. "
+    "Teams must present a working prototype with real-world validation. "
+    "I prefer teams that have tested their solution with real users. "
+    "Important keywords are innovation, scalable, social impact, india. "
+    "The evaluation criteria should be: Innovation 25 percent, Problem Relevance 20 percent, "
+    "Feasibility 20 percent, Technical Approach 20 percent, Real-World Impact 15 percent."
+)
+
+
+# ---------------------------------------------------------------------------
+# WIDGET ON_CLICK CALLBACKS
+# ---------------------------------------------------------------------------
+def _fill_sample_dictation() -> None:
+    st.session_state["judge_dictation_area"] = sample_dictation
+
+
+def _clear_dictation() -> None:
+    st.session_state["judge_dictation_area"] = ""
+
+
+def _delete_criterion(idx: int) -> None:
+    if "edit_criteria" in st.session_state and 0 <= idx < len(st.session_state.edit_criteria):
+        st.session_state.edit_criteria = [
+            c for j, c in enumerate(st.session_state.edit_criteria) if j != idx
+        ]
+
+
 st.markdown("# ⚙️ Judge Requirements")
 st.markdown(
     "<p class='pitchrank-muted'>Configure your judging criteria, evaluation weights, "
@@ -35,9 +66,9 @@ st.markdown("## 🎙️ Section A — Voice Dictation (Wispr Flow)")
 
 st.markdown(
     """
-    <div class='pitchrank-card'>
-        <strong>How to use Wispr Flow here:</strong><br/>
-        <span class='pitchrank-muted'>
+    <div class='pitchrank-card' style='background:#FFFFFF; border:1px solid #E2E8F0; color:#0F172A !important;'>
+        <strong style='color:#0F172A !important;'>How to use Wispr Flow here:</strong><br/>
+        <span class='pitchrank-muted' style='color:#64748B;'>
         1. Click inside the text area below.<br/>
         2. Press your Wispr Flow global hotkey (default: <strong>Right Shift</strong>) to start dictating.<br/>
         3. Speak your requirements in <strong>English, Hindi, Marathi, or Hinglish</strong>.<br/>
@@ -47,15 +78,6 @@ st.markdown(
     </div>
     """,
     unsafe_allow_html=True,
-)
-
-sample_dictation = (
-    "We are conducting a college innovation hackathon focused on AI, IoT, and social impact solutions for India. "
-    "Teams must present a working prototype with real-world validation. "
-    "I prefer teams that have tested their solution with real users. "
-    "Important keywords are innovation, scalable, social impact, india. "
-    "The evaluation criteria should be: Innovation 25 percent, Problem Relevance 20 percent, "
-    "Feasibility 20 percent, Technical Approach 20 percent, Real-World Impact 15 percent."
 )
 
 col_dictation, col_btn = st.columns([4, 1])
@@ -74,9 +96,7 @@ with col_dictation:
 
 with col_btn:
     st.markdown("<br/>", unsafe_allow_html=True)
-    if st.button("📝 Fill Sample\nHinglish Dictation", use_container_width=True):
-        st.session_state["judge_dictation_area"] = sample_dictation
-        st.rerun()
+    st.button("📝 Fill Sample\nHinglish Dictation", on_click=_fill_sample_dictation, use_container_width=True)
 
 col_gen, col_clear = st.columns([2, 1])
 with col_gen:
@@ -100,9 +120,7 @@ with col_gen:
                 )
 
 with col_clear:
-    if st.button("🗑️ Clear Dictation", use_container_width=True):
-        st.session_state["judge_dictation_area"] = ""
-        st.rerun()
+    st.button("🗑️ Clear Dictation", on_click=_clear_dictation, use_container_width=True)
 
 st.divider()
 
@@ -228,11 +246,7 @@ for i, crit in enumerate(edit_criteria):
             label_visibility="collapsed",
         )
     with col_del:
-        if st.button("🗑️", key=f"del_crit_{i}", help=f"Remove {crit['name']}"):
-            st.session_state.edit_criteria = [
-                c for j, c in enumerate(edit_criteria) if j != i
-            ]
-            st.rerun()
+        st.button("🗑️", key=f"del_crit_{i}", on_click=_delete_criterion, args=(i,), help=f"Remove {crit['name']}")
     updated_criteria.append({"name": new_name, "weight": new_weight})
 
 # Total weight indicator
